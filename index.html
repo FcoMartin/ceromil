@@ -724,7 +724,7 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
       document.getElementById('thanksView').classList.add('show');
       window.dataLayer = window.dataLayer || [];
       dataLayer.push({
-        event: 'form_submit',
+        event: 'audit_request_confirmed',
         form_name: 'tracking_audit_request',
         form_id: 'auditForm',
         form_language: document.documentElement.lang
