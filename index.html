@@ -8,6 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Google Tag Manager: replace GTM-XXXXXXX with your real container ID -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TJT94T6S');</script>
+<!-- End Google Tag Manager -->
 <style>
   :root{
     --ink:#10161A;
@@ -257,30 +264,15 @@
   }
   .compare-col.bad li::before{content:"×"; color:var(--amber);}
   .compare-col.good li::before{content:"✓"; color:var(--teal);}
-
-  /* ---------- STATS ---------- */
-  .stats{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    border-top:1px solid var(--paper-dim);
-    border-bottom:1px solid var(--paper-dim);
-  }
-  .stat{
-    padding:32px 20px;
-    text-align:left;
-    border-left:1px solid var(--paper-dim);
-  }
-  .stat:first-child{border-left:none;}
-  .stat .num{
+  .compare-note{
     font-family:'IBM Plex Mono',monospace;
-    font-size:clamp(22px,3vw,30px);
-    font-weight:500;
-    color:var(--ink);
-  }
-  .stat .lbl{
-    margin-top:6px;
-    font-size:13px;
-    color:var(--text-on-paper-dim);
+    font-size:12px;
+    line-height:1.6;
+    color:var(--text-on-ink-dim);
+    max-width:760px;
+    margin:18px 0 0;
+    padding-top:16px;
+    border-top:1px solid #2A3338;
   }
 
   /* ---------- FINAL CTA ---------- */
@@ -375,6 +367,17 @@
     margin-top:4px;
   }
   .form-note{font-size:11px; color:var(--text-on-paper-dim); margin-top:12px;}
+  .form-error{
+    display:none;
+    font-size:13px;
+    color:#B5482A;
+    background:#FBEDE7;
+    border:1px solid #E7C7B8;
+    border-radius:var(--radius);
+    padding:10px 12px;
+    margin-top:10px;
+  }
+  .form-error.show{display:block;}
   .thanks{display:none; text-align:center; padding:20px 0;}
   .thanks.show{display:block;}
   .thanks .check{font-size:32px; color:var(--teal); margin-bottom:12px;}
@@ -387,23 +390,12 @@
     .stat:nth-child(3){border-left:none;}
   }
 </style>
-
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TJT94T6S');</script>
-<!-- End Google Tag Manager -->
-
 </head>
 <body>
-
-  <!-- Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript): replace GTM-XXXXXXX with your real container ID -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJT94T6S"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
- 
 
 <header>
   <div class="wrap nav">
@@ -418,8 +410,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="hero">
   <div class="wrap">
     <div class="eyebrow" data-i18n="hero.eyebrow">Server-side tracking systems</div>
-    <h1><span data-i18n="hero.h1a">Your ads are spending.</span> <span class="highlight" data-i18n="hero.h1b">Is your tracking lying to you?</span></h1>
-    <p class="lead" data-i18n="hero.lead">Most businesses silently lose 30–40% of their conversion data every day. iOS restrictions, ad blockers, and broken pixels are feeding your algorithms garbage data. I build complete server-side tracking systems that fix that — permanently.</p>
+    <h1><span data-i18n="hero.h1a">Transparent advertising:</span> <span class="highlight" data-i18n="hero.h1b">follow the real trail of your ad spend.</span></h1>
+    <p class="lead" data-i18n="hero.lead">Client-side tags lose data every day — to Safari's cookie limits, to ad blockers running on standard domain lists, and to the extra weight they add to your page. I build server-side tracking systems that close the gaps that can actually be closed, and make your pages faster in the process.</p>
     <div class="hero-actions">
       <button class="btn-primary" onclick="openModal()" data-i18n="hero.cta">Get a free tracking audit</button>
       <span class="hero-note mono" data-i18n="hero.note">No commitment. 20-minute review of your current setup.</span>
@@ -428,7 +420,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="signal">
       <div class="signal-labels">
         <span class="broken" data-i18n="signal.broken">Client-side signal — gaps from blockers &amp; ITP</span>
-        <span class="clean" data-i18n="signal.clean">Server-side signal — complete</span>
+        <span class="clean" data-i18n="signal.clean">Server-side signal — most gaps closed</span>
       </div>
       <svg class="readout" viewBox="0 0 800 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram comparing incomplete client-side tracking data to complete server-side tracking data">
         <line class="gridline" x1="0" y1="35" x2="800" y2="35"/>
@@ -455,8 +447,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="card">
         <span class="tag" data-i18n="problem.c2.tag">Ad blockers</span>
-        <h3 data-i18n="problem.c2.h3">Blocked before it ever fires</h3>
-        <p data-i18n="problem.c2.p">Client-side pixels run through the browser — exactly where ad blockers and privacy extensions are built to stop them.</p>
+        <h3 data-i18n="problem.c2.h3">Blocked by domain, not by disguise</h3>
+        <p data-i18n="problem.c2.p">Most ad blockers match against known domains like googletagmanager.com — moving off that domain closes this gap. Brave and DuckDuckGo go further and resolve the DNS behind your own subdomain, so that trick alone won't fool them.</p>
       </div>
       <div class="card">
         <span class="tag" data-i18n="problem.c3.tag">Broken pixels</span>
@@ -471,42 +463,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow" data-i18n="solution.eyebrow">The fix</div>
-      <h2 data-i18n="solution.h2">Move the tag off the browser, onto infrastructure you control</h2>
+      <h2 data-i18n="solution.h2">Move the tag off the browser: less for it to load, more for you to control</h2>
     </div>
     <div class="compare">
       <div class="compare-col bad">
         <div class="compare-title" data-i18n="solution.bad.title">Client-side tag</div>
         <ul>
-          <li data-i18n="solution.bad.l1">Stopped by ad blockers</li>
-          <li data-i18n="solution.bad.l2">Cut short by ITP</li>
-          <li data-i18n="solution.bad.l3">Depends on the visitor's browser</li>
+          <li data-i18n="solution.bad.l1">Blocked outright by domain-based ad blockers</li>
+          <li data-i18n="solution.bad.l2">Cut short by Safari's ITP cookie limits</li>
+          <li data-i18n="solution.bad.l3">One more third-party script weighing the page down</li>
+          <li data-i18n="solution.bad.l4">Depends entirely on the visitor's browser and settings</li>
         </ul>
       </div>
       <div class="compare-col good">
         <div class="compare-title" data-i18n="solution.good.title">Server-side pipeline</div>
         <ul>
-          <li data-i18n="solution.good.l1">Bypasses ad blockers and strict browser privacy rules</li>
-          <li data-i18n="solution.good.l2">First-party, durable cookies — near 100% accurate attribution</li>
-          <li data-i18n="solution.good.l3">Runs on infrastructure you own</li>
+          <li data-i18n="solution.good.l1">Avoids blocklist-based ad blocking — how most ad blockers work</li>
+          <li data-i18n="solution.good.l2">Can match server-side events to hashed customer data (email, order ID) — durable identity that doesn't depend on cookie lifetime at all</li>
+          <li data-i18n="solution.good.l3">Fewer third-party scripts in-browser — faster pages, which affects Core Web Vitals and SEO</li>
+          <li data-i18n="solution.good.l4">One point to filter, enrich, and govern data before it leaves your infrastructure</li>
         </ul>
       </div>
     </div>
+    <p class="compare-note" data-i18n="solution.note">Note: this closes the gap against standard, blocklist-based ad blockers. Browsers with built-in CNAME resolution — Brave, DuckDuckGo — still detect and block a subdomain that resolves to known tracking infrastructure, and Safari's own ITP has capped CNAME-cloaked cookies at 7 days since 2020, so a plain subdomain pointing at different infrastructure than your main site doesn't grant durable cookies by itself. No client-triggered setup is fully immune to that; the reliable fix for identity is hashed-data matching, not stretching cookie lifetime.</p>
   </div>
 </section>
 
-<section class="stats-section">
-  <div class="stats">
-    <div class="stat"><div class="num">50+</div><div class="lbl" data-i18n="stats.s1">sGTM implementations shipped</div></div>
-    <div class="stat"><div class="num">100%</div><div class="lbl" data-i18n="stats.s2">Full-funnel coverage</div></div>
-    <div class="stat"><div class="num">10%</div><div class="lbl" data-i18n="stats.s3">Avg. CPA decrease reported</div></div>
-    <div class="stat"><div class="num">190M+</div><div class="lbl" data-i18n="stats.s4">Server-side events processed</div></div>
-  </div>
-</section>
 
 <section class="final-cta">
   <div class="wrap">
     <h2 data-i18n="final.h2">Stop feeding your ad platforms bad data</h2>
-    <p data-i18n="final.p">A free audit tells you exactly how much conversion data you're losing today, and what a server-side setup would recover.</p>
+    <p data-i18n="final.p">A free audit shows exactly how much conversion data you're losing today, what's realistically recoverable, and how much faster a server-side setup would make your pages.</p>
     <button class="btn-dark" onclick="openModal()" data-i18n="final.cta">Get a free tracking audit</button>
   </div>
 </section>
@@ -524,7 +511,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="formView">
       <h3 data-i18n="form.h3">Get your free tracking audit</h3>
       <p class="sub" data-i18n="form.sub">Tell me a bit about your setup — I'll reply within 1 business day.</p>
-      <form id="auditForm" action="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID" method="POST">
+      <form id="auditForm" action=" https://formspree.io/f/mjyvkbyz" method="POST">
         <div class="field">
           <label for="name" data-i18n="form.name">Name</label>
           <input type="text" id="name" name="name" required>
@@ -552,6 +539,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <textarea id="message" name="message" rows="3"></textarea>
         </div>
         <button type="submit" class="modal-submit" data-i18n="form.submit">Request audit</button>
+        <p class="form-error" id="formError" data-i18n="form.error">Something went wrong sending your request — please try again, or email me directly.</p>
         <p class="form-note" data-i18n="form.note">Sent via Formspree — replace the form endpoint before going live.</p>
       </form>
     </div>
@@ -566,43 +554,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 const STR = {
   en:{
-    "meta.title":"Server-Side Tracking Systems — Fix Your Attribution",
+    "meta.title":"ceromil.com - Analytics tracking systems & Data Insights",
     "meta.desc":"Complete server-side GTM & GA4 implementations. Stop losing conversion data to ad blockers and iOS privacy restrictions.",
     "hero.eyebrow":"Server-side tracking systems",
-    "hero.h1a":"Your ads are spending.",
-    "hero.h1b":"Is your tracking lying to you?",
-    "hero.lead":"Most businesses silently lose 30–40% of their conversion data every day. iOS restrictions, ad blockers, and broken pixels are feeding your algorithms garbage data. I build complete server-side tracking systems that fix that — permanently.",
+    "hero.h1a":"Transparent advertising:",
+    "hero.h1b":"follow the real trail of your ad spend.",
+    "hero.lead":"Client-side tags lose data every day — to Safari's cookie limits, to ad blockers running on standard domain lists, and to the extra weight they add to your page. I build server-side tracking systems that close the gaps that can actually be closed, and make your pages faster in the process.",
     "hero.cta":"Get a free tracking audit",
     "hero.note":"No commitment. 20-minute review of your current setup.",
     "signal.broken":"Client-side signal — gaps from blockers & ITP",
-    "signal.clean":"Server-side signal — complete",
+    "signal.clean":"Server-side signal — most gaps closed",
     "problem.eyebrow":"Where the data leaks",
     "problem.h2":"Three ways your pixels are already failing",
     "problem.c1.tag":"iOS & ITP",
     "problem.c1.h3":"Apple shrinks your window every update",
     "problem.c1.p":"Safari's Intelligent Tracking Prevention cuts first-party cookie life to 7 days. Your retargeting window shrinks a little more with every release.",
     "problem.c2.tag":"Ad blockers",
-    "problem.c2.h3":"Blocked before it ever fires",
-    "problem.c2.p":"Client-side pixels run through the browser — exactly where ad blockers and privacy extensions are built to stop them.",
+    "problem.c2.h3":"Blocked by domain, not by disguise",
+    "problem.c2.p":"Most ad blockers match against known domains like googletagmanager.com — moving off that domain closes this gap. Brave and DuckDuckGo go further and resolve the DNS behind your own subdomain, so that trick alone won't fool them.",
     "problem.c3.tag":"Broken pixels",
     "problem.c3.h3":"Silent drift from reality",
     "problem.c3.p":"One tag manager typo or one CMP misconfiguration, and months of conversion data quietly stop matching what actually happened.",
     "solution.eyebrow":"The fix",
-    "solution.h2":"Move the tag off the browser, onto infrastructure you control",
+    "solution.h2":"Move the tag off the browser: less for it to load, more for you to control",
     "solution.bad.title":"Client-side tag",
-    "solution.bad.l1":"Stopped by ad blockers",
-    "solution.bad.l2":"Cut short by ITP",
-    "solution.bad.l3":"Depends on the visitor's browser",
+    "solution.bad.l1":"Blocked outright by domain-based ad blockers",
+    "solution.bad.l2":"Cut short by Safari's ITP cookie limits",
+    "solution.bad.l3":"One more third-party script weighing the page down",
+    "solution.bad.l4":"Depends entirely on the visitor's browser and settings",
     "solution.good.title":"Server-side pipeline",
-    "solution.good.l1":"Bypasses ad blockers and strict browser privacy rules",
-    "solution.good.l2":"First-party, durable cookies — near 100% accurate attribution",
-    "solution.good.l3":"Runs on infrastructure you own",
-    "stats.s1":"sGTM implementations shipped",
-    "stats.s2":"Full-funnel coverage",
-    "stats.s3":"Avg. CPA decrease reported",
-    "stats.s4":"Server-side events processed",
+    "solution.good.l1":"Avoids blocklist-based ad blocking — how most ad blockers work",
+    "solution.good.l2":"Can match server-side events to hashed customer data (email, order ID) — durable identity that doesn't depend on cookie lifetime at all",
+    "solution.good.l3":"Fewer third-party scripts in-browser — faster pages, which affects Core Web Vitals and SEO",
+    "solution.good.l4":"One point to filter, enrich, and govern data before it leaves your infrastructure",
+    "solution.note":"Note: this closes the gap against standard, blocklist-based ad blockers. Browsers with built-in CNAME resolution — Brave, DuckDuckGo — still detect and block a subdomain that resolves to known tracking infrastructure, and Safari's own ITP has capped CNAME-cloaked cookies at 7 days since 2020, so a plain subdomain pointing at different infrastructure than your main site doesn't grant durable cookies by itself. No client-triggered setup is fully immune to that; the reliable fix for identity is hashed-data matching, not stretching cookie lifetime.",
     "final.h2":"Stop feeding your ad platforms bad data",
-    "final.p":"A free audit tells you exactly how much conversion data you're losing today, and what a server-side setup would recover.",
+    "final.p":"A free audit shows exactly how much conversion data you're losing today, what's realistically recoverable, and how much faster a server-side setup would make your pages.",
     "final.cta":"Get a free tracking audit",
     "footer.left":"tracking.audit — server-side GTM & GA4 implementation",
     "footer.right":"Based in Spain · Working with clients remotely",
@@ -615,48 +602,48 @@ const STR = {
     "form.spend0":"—",
     "form.message":"What's going on with your tracking?",
     "form.submit":"Request audit",
+    "form.error":"Something went wrong sending your request — please try again, or email me directly.",
     "form.note":"Sent via Formspree — replace the form endpoint before going live.",
     "thanks.h3":"Request received",
     "thanks.sub":"I'll get back to you within 1 business day."
   },
   es:{
-    "meta.title":"Sistemas de Tracking Server-Side — Corrige tu Atribución",
+    "meta.title":"ceromil.com - Analytics tracking systems & Data Insights",
     "meta.desc":"Implementaciones completas de GTM server-side y GA4. Deja de perder datos de conversión por bloqueadores de anuncios y las restricciones de privacidad de iOS.",
     "hero.eyebrow":"Sistemas de tracking server-side",
-    "hero.h1a":"Tu inversión en ads no para.",
-    "hero.h1b":"¿Tu tracking te está mintiendo?",
-    "hero.lead":"La mayoría de los negocios pierden silenciosamente entre el 30% y el 40% de sus datos de conversión cada día. Las restricciones de iOS, los bloqueadores de anuncios y los píxeles rotos alimentan tus algoritmos con datos basura. Construyo sistemas de tracking server-side completos que solucionan esto de forma permanente.",
+    "hero.h1a":"Publicidad transparente:",
+    "hero.h1b":"sigue el rastro real de tu inversión publicitaria.",
+    "hero.lead":"Las etiquetas client-side pierden datos cada día: por los límites de cookies de Safari, por los ad blockers que usan listas de dominios estándar, y por el peso extra que añaden a tu página. Construyo sistemas de tracking server-side que cierran las brechas que realmente se pueden cerrar, y de paso hacen tus páginas más rápidas.",
     "hero.cta":"Solicita una auditoría gratuita",
     "hero.note":"Sin compromiso. Revisión de 20 minutos de tu configuración actual.",
     "signal.broken":"Señal client-side — huecos por bloqueadores e ITP",
-    "signal.clean":"Señal server-side — completa",
+    "signal.clean":"Señal server-side — la mayoría de huecos cerrados",
     "problem.eyebrow":"Dónde se pierden los datos",
     "problem.h2":"Tres formas en las que tus píxeles ya están fallando",
     "problem.c1.tag":"iOS e ITP",
     "problem.c1.h3":"Apple reduce tu ventana con cada actualización",
     "problem.c1.p":"Intelligent Tracking Prevention de Safari reduce la vida de las cookies first-party a 7 días. Tu ventana de retargeting se reduce un poco más con cada versión.",
     "problem.c2.tag":"Bloqueadores de anuncios",
-    "problem.c2.h3":"Bloqueado antes de dispararse",
-    "problem.c2.p":"Los píxeles client-side se ejecutan a través del navegador — justo donde los bloqueadores de anuncios y extensiones de privacidad están diseñados para detenerlos.",
+    "problem.c2.h3":"Bloqueado por dominio, no por disfraz",
+    "problem.c2.p":"La mayoría de los ad blockers bloquean por dominio conocido, como googletagmanager.com — cambiar de dominio cierra esa brecha. Brave y DuckDuckGo van más allá y resuelven el DNS detrás de tu propio subdominio, así que ese truco por sí solo no los engaña.",
     "problem.c3.tag":"Píxeles rotos",
     "problem.c3.h3":"Desviación silenciosa de la realidad",
     "problem.c3.p":"Un error en el gestor de etiquetas o un CMP mal configurado, y meses de datos de conversión dejan de coincidir con lo que realmente ocurrió, sin que nadie lo note.",
     "solution.eyebrow":"La solución",
-    "solution.h2":"Saca la etiqueta del navegador y llévala a infraestructura que tú controlas",
+    "solution.h2":"Saca la etiqueta del navegador: menos que cargar, más que controlar",
     "solution.bad.title":"Etiqueta client-side",
-    "solution.bad.l1":"Bloqueada por ad blockers",
-    "solution.bad.l2":"Recortada por ITP",
-    "solution.bad.l3":"Depende del navegador del visitante",
+    "solution.bad.l1":"Bloqueada directamente por ad blockers basados en dominio",
+    "solution.bad.l2":"Recortada por los límites de cookies de ITP en Safari",
+    "solution.bad.l3":"Un script de terceros más que ralentiza la página",
+    "solution.bad.l4":"Depende por completo del navegador y la configuración del visitante",
     "solution.good.title":"Pipeline server-side",
-    "solution.good.l1":"Evita bloqueadores de anuncios y restricciones de privacidad del navegador",
-    "solution.good.l2":"Cookies first-party y duraderas — atribución casi 100% precisa",
-    "solution.good.l3":"Corre en infraestructura que tú controlas",
-    "stats.s1":"Implementaciones sGTM entregadas",
-    "stats.s2":"Cobertura full-funnel",
-    "stats.s3":"Reducción media de CPA reportada",
-    "stats.s4":"Eventos server-side procesados",
+    "solution.good.l1":"Evita el bloqueo basado en listas de dominios — así funciona la mayoría de los ad blockers",
+    "solution.good.l2":"Puede emparejar eventos server-side con datos de cliente hasheados (email, ID de pedido) — una identidad duradera que no depende de la vida de una cookie",
+    "solution.good.l3":"Menos scripts de terceros en el navegador — páginas más rápidas, lo que afecta a Core Web Vitals y al SEO",
+    "solution.good.l4":"Un único punto para filtrar, enriquecer y gobernar los datos antes de que salgan de tu infraestructura",
+    "solution.note":"Nota: esto cierra la brecha frente a los ad blockers estándar basados en listas. Los navegadores con resolución de CNAME integrada — Brave, DuckDuckGo — siguen detectando y bloqueando un subdominio que resuelva a infraestructura de tracking conocida, y el propio ITP de Safari limita las cookies con CNAME cloaking a 7 días desde 2020, así que un subdominio que apunta a una infraestructura distinta de tu sitio principal no garantiza cookies duraderas por sí solo. Ningún setup disparado desde el cliente es totalmente inmune a esto; la solución fiable para la identidad es el emparejamiento por datos hasheados, no alargar la vida de la cookie.",
     "final.h2":"Deja de alimentar tus plataformas de ads con datos malos",
-    "final.p":"Una auditoría gratuita te muestra exactamente cuántos datos de conversión estás perdiendo hoy, y lo que un setup server-side recuperaría.",
+    "final.p":"Una auditoría gratuita te muestra exactamente cuántos datos de conversión estás perdiendo hoy, qué es realmente recuperable, y cuánto más rápidas serían tus páginas con un setup server-side.",
     "final.cta":"Solicita una auditoría gratuita",
     "footer.left":"tracking.audit — implementación de GTM server-side y GA4",
     "footer.right":"Con base en España · Trabajo con clientes en remoto",
@@ -669,7 +656,8 @@ const STR = {
     "form.spend0":"—",
     "form.message":"¿Qué está pasando con tu tracking?",
     "form.submit":"Solicitar auditoría",
-    "form.note":"Enviado vía Formspree — sustituye el endpoint antes de publicar.",
+    "form.error":"Algo ha fallado al enviar tu solicitud — inténtalo de nuevo o escríbeme directamente por email.",
+    "form.note":"Enviado vía Formspree",
     "thanks.h3":"Solicitud recibida",
     "thanks.sub":"Te responderé en 1 día laborable."
   }
@@ -713,6 +701,7 @@ function openModal(){
   document.getElementById('modalOverlay').classList.add('open');
   document.getElementById('formView').style.display = 'block';
   document.getElementById('thanksView').classList.remove('show');
+  document.getElementById('formError').classList.remove('show');
 }
 function closeModal(){
   document.getElementById('modalOverlay').classList.remove('open');
@@ -729,14 +718,23 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
     method:'POST',
     body:data,
     headers:{ 'Accept':'application/json' }
-  }).then(()=>{
-    document.getElementById('formView').style.display='none';
-    document.getElementById('thanksView').classList.add('show');
-    form.reset();
+  }).then((response)=>{
+    if(response.ok){
+      document.getElementById('formView').style.display='none';
+      document.getElementById('thanksView').classList.add('show');
+      window.dataLayer = window.dataLayer || [];
+      dataLayer.push({
+        event: 'form_submit',
+        form_name: 'tracking_audit_request',
+        form_id: 'auditForm',
+        form_language: document.documentElement.lang
+      });
+      form.reset();
+    } else {
+      document.getElementById('formError').classList.add('show');
+    }
   }).catch(()=>{
-    document.getElementById('formView').style.display='none';
-    document.getElementById('thanksView').classList.add('show');
-    form.reset();
+    document.getElementById('formError').classList.add('show');
   });
 });
 </script>
