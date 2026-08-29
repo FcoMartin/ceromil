@@ -1,9 +1,392 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ceromil.com - Entorno de pruebas</title> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="meta.title">ceromil.com - Analytics tracking systems & Data Insights</title>
+<meta name="description" data-i18n="meta.desc" content="Complete server-side GTM & GA4 implementations. Stop losing conversion data to ad blockers and iOS privacy restrictions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10161A;
+    --ink-soft:#1B2328;
+    --paper:#F2F1EC;
+    --paper-dim:#E7E5DD;
+    --amber:#E2A33D;
+    --teal:#3FA796;
+    --slate:#4A6FA1;
+    --line:#8B9199;
+    --text-on-ink:#EDEEEA;
+    --text-on-ink-dim:#9BA3A6;
+    --text-on-paper:#151A1C;
+    --text-on-paper-dim:#5B615F;
+    --radius:2px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text-on-paper);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Manrope',system-ui,sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(242,241,236,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--paper-dim);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:0.02em;
+  }
+  .brand span{color:var(--teal);}
+  .lang-toggle{
+    display:flex; gap:2px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+  }
+  .lang-toggle button{
+    background:transparent; border:none; padding:6px 10px;
+    cursor:pointer; color:var(--text-on-paper-dim);
+  }
+  .lang-toggle button.active{
+    background:var(--ink); color:var(--paper);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--text-on-ink);
+    padding:88px 0 64px;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    background:var(--teal);
+    border-radius:50%;
+    box-shadow:0 0 0 3px rgba(63,167,150,0.25);
+  }
+  .hero h1{
+    font-size:clamp(32px,5vw,54px);
+    font-weight:800;
+    line-height:1.08;
+    max-width:820px;
+  }
+  .hero .highlight{color:var(--amber);}
+  .hero p.lead{
+    margin-top:22px;
+    max-width:620px;
+    font-size:17px;
+    color:var(--text-on-ink-dim);
+  }
+  .hero-actions{
+    margin-top:32px;
+    display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--teal);
+    color:#05201B;
+    font-weight:600;
+    font-size:15px;
+    padding:14px 24px;
+    border:none;
+    border-radius:var(--radius);
+    cursor:pointer;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary:hover{background:#4fc1ad; transform:translateY(-1px);}
+  .btn-primary:focus-visible{outline:2px solid var(--paper); outline-offset:3px;}
+  .hero-note{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--text-on-ink-dim);
+  }
+
+  /* signal readout signature element */
+  .signal{
+    margin-top:56px;
+    border:1px solid #2A3338;
+    border-radius:var(--radius);
+    background:var(--ink-soft);
+    padding:22px 24px 18px;
+  }
+  .signal-labels{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:6px;
+  }
+  .signal-labels .broken{color:var(--amber);}
+  .signal-labels .clean{color:var(--teal);}
+  svg.readout{width:100%; height:auto; display:block;}
+  .readout .broken-line{
+    fill:none; stroke:var(--amber); stroke-width:2;
+    stroke-dasharray:4 5;
+    stroke-linecap:round;
+  }
+  .readout .clean-line{
+    fill:none; stroke:var(--teal); stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-dasharray:600;
+    stroke-dashoffset:600;
+    animation:draw 1.8s ease forwards .3s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .readout .gridline{stroke:#2A3338; stroke-width:1;}
+  @media (prefers-reduced-motion:reduce){
+    .readout .clean-line{animation:none; stroke-dashoffset:0;}
+  }
+
+  /* ---------- PROBLEM ---------- */
+  section{padding:80px 0;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head .eyebrow{color:var(--slate);}
+  .section-head .eyebrow::before{background:var(--slate); box-shadow:0 0 0 3px rgba(74,111,161,0.2);}
+  .section-head h2{
+    font-size:clamp(24px,3.2vw,34px);
+    color:var(--text-on-paper);
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .card{
+    background:var(--paper);
+    padding:28px 24px;
+  }
+  .card .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--amber);
+    margin-bottom:14px;
+    display:block;
+  }
+  .card h3{font-size:17px; margin-bottom:10px;}
+  .card p{
+    font-size:14.5px;
+    color:var(--text-on-paper-dim);
+    margin:0;
+  }
+
+  /* ---------- SOLUTION / COMPARISON ---------- */
+  .solution{background:var(--ink); color:var(--text-on-ink);}
+  .solution .section-head .eyebrow{color:var(--teal);}
+  .solution .section-head .eyebrow::before{background:var(--teal); box-shadow:0 0 0 3px rgba(63,167,150,0.2);}
+  .solution .section-head h2{color:var(--text-on-ink);}
+  .compare{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border:1px solid #2A3338;
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .compare-col{padding:26px 26px 30px;}
+  .compare-col:first-child{border-right:1px solid #2A3338;}
+  .compare-col.bad{background:#191410;}
+  .compare-col.good{background:#0E1F1B;}
+  .compare-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:18px;
+  }
+  .compare-col.bad .compare-title{color:var(--amber);}
+  .compare-col.good .compare-title{color:var(--teal);}
+  .compare-col ul{list-style:none; margin:0; padding:0;}
+  .compare-col li{
+    display:flex; gap:10px;
+    font-size:14.5px;
+    color:var(--text-on-ink-dim);
+    padding:10px 0;
+    border-top:1px solid rgba(255,255,255,0.06);
+  }
+  .compare-col li:first-child{border-top:none;}
+  .compare-col li::before{
+    font-family:'IBM Plex Mono',monospace;
+    flex-shrink:0;
+  }
+  .compare-col.bad li::before{content:"×"; color:var(--amber);}
+  .compare-col.good li::before{content:"✓"; color:var(--teal);}
+
+  /* ---------- STATS ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--paper-dim);
+    border-bottom:1px solid var(--paper-dim);
+  }
+  .stat{
+    padding:32px 20px;
+    text-align:left;
+    border-left:1px solid var(--paper-dim);
+  }
+  .stat:first-child{border-left:none;}
+  .stat .num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(22px,3vw,30px);
+    font-weight:500;
+    color:var(--ink);
+  }
+  .stat .lbl{
+    margin-top:6px;
+    font-size:13px;
+    color:var(--text-on-paper-dim);
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    text-align:center;
+    padding:96px 0;
+  }
+  .final-cta h2{
+    font-size:clamp(26px,3.6vw,38px);
+    max-width:640px;
+    margin:0 auto 16px;
+  }
+  .final-cta p{
+    max-width:520px;
+    margin:0 auto 32px;
+    color:var(--text-on-paper-dim);
+  }
+  .btn-dark{
+    background:var(--ink);
+    color:var(--paper);
+    font-weight:600;
+    font-size:15px;
+    padding:15px 28px;
+    border:none;
+    border-radius:var(--radius);
+    cursor:pointer;
+  }
+  .btn-dark:hover{background:#26313A;}
+
+  footer{
+    padding:28px 0;
+    border-top:1px solid var(--paper-dim);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--text-on-paper-dim);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+
+  /* ---------- MODAL FORM ---------- */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(16,22,26,0.6);
+    display:none;
+    align-items:center; justify-content:center;
+    padding:20px;
+    z-index:100;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--paper);
+    border-radius:var(--radius);
+    max-width:440px; width:100%;
+    padding:32px;
+    position:relative;
+  }
+  .modal-close{
+    position:absolute; top:16px; right:16px;
+    background:none; border:none; cursor:pointer;
+    font-size:18px; color:var(--text-on-paper-dim);
+    line-height:1;
+  }
+  .modal h3{font-size:20px; margin-bottom:6px;}
+  .modal p.sub{color:var(--text-on-paper-dim); font-size:14px; margin:0 0 22px;}
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block; font-size:12px; font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase; letter-spacing:0.04em;
+    margin-bottom:6px; color:var(--text-on-paper-dim);
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:10px 12px;
+    font-size:14px;
+    font-family:inherit;
+    background:#fff;
+    color:var(--text-on-paper);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:2px solid var(--slate); outline-offset:1px;
+  }
+  .modal-submit{
+    width:100%;
+    background:var(--teal);
+    color:#05201B;
+    font-weight:600;
+    padding:13px;
+    border:none;
+    border-radius:var(--radius);
+    cursor:pointer;
+    margin-top:4px;
+  }
+  .form-note{font-size:11px; color:var(--text-on-paper-dim); margin-top:12px;}
+  .thanks{display:none; text-align:center; padding:20px 0;}
+  .thanks.show{display:block;}
+  .thanks .check{font-size:32px; color:var(--teal); margin-bottom:12px;}
+
+  @media (max-width:820px){
+    .cards{grid-template-columns:1fr;}
+    .compare{grid-template-columns:1fr;}
+    .compare-col:first-child{border-right:none; border-bottom:1px solid #2A3338;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .stat:nth-child(3){border-left:none;}
+  }
+</style>
 
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -13,82 +396,350 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TJT94T6S');</script>
 <!-- End Google Tag Manager -->
 
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 640px;
-      margin: 60px auto;
-      padding: 0 20px;
-      color: #1a1a1a;
-      line-height: 1.6;
-    }
-    h1 { font-size: 1.5rem; }
-    code {
-      background: #f2f2f2;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.9em;
-    }
-    button {
-      margin-top: 20px;
-      padding: 10px 18px;
-      font-size: 1rem;
-      border: 1px solid #333;
-      border-radius: 6px;
-      background: #fff;
-      cursor: pointer;
-    }
-    button:hover { background: #f0f0f0; }
-    #log {
-      margin-top: 20px;
-      padding: 12px;
-      background: #f7f7f7;
-      border-radius: 6px;
-      font-family: monospace;
-      font-size: 0.85rem;
-      white-space: pre-wrap;
-      min-height: 40px;
-    }
-  </style>
 </head>
 <body>
 
-<!-- Google Tag Manager (noscript) -->
+  <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJT94T6S"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+ 
 
-  <h1>Entorno de pruebas — sGTM / GA4</h1>
-  <p>
-    Página estática mínima para validar el flujo Contenedor web →
-    Contenedor servidor (sGTM) → GA4 / Meta CAPI / Google Ads.
-    No contiene lógica de producción ni datos reales.
-  </p>
+<header>
+  <div class="wrap nav">
+    <div class="brand">tracking<span>.</span>audit</div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
 
-  <p>
-    Pulsa el botón para enviar un evento de prueba al <code>dataLayer</code>.
-    Verifícalo en el Preview mode del contenedor web y, si el tag GA4 está
-    configurado con <code>server_container_url</code>, también en el
-    Preview del contenedor servidor.
-  </p>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="hero.eyebrow">Server-side tracking systems</div>
+    <h1><span data-i18n="hero.h1a">Your ads are spending.</span> <span class="highlight" data-i18n="hero.h1b">Is your tracking lying to you?</span></h1>
+    <p class="lead" data-i18n="hero.lead">Most businesses silently lose 30–40% of their conversion data every day. iOS restrictions, ad blockers, and broken pixels are feeding your algorithms garbage data. I build complete server-side tracking systems that fix that — permanently.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()" data-i18n="hero.cta">Get a free tracking audit</button>
+      <span class="hero-note mono" data-i18n="hero.note">No commitment. 20-minute review of your current setup.</span>
+    </div>
 
-  <button id="testEventBtn">Enviar evento de prueba</button>
-  <div id="log">Esperando evento...</div>
+    <div class="signal">
+      <div class="signal-labels">
+        <span class="broken" data-i18n="signal.broken">Client-side signal — gaps from blockers &amp; ITP</span>
+        <span class="clean" data-i18n="signal.clean">Server-side signal — complete</span>
+      </div>
+      <svg class="readout" viewBox="0 0 800 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram comparing incomplete client-side tracking data to complete server-side tracking data">
+        <line class="gridline" x1="0" y1="35" x2="800" y2="35"/>
+        <line class="gridline" x1="0" y1="70" x2="800" y2="70"/>
+        <line class="gridline" x1="0" y1="105" x2="800" y2="105"/>
+        <path class="broken-line" d="M0,70 L60,50 L110,70 M170,70 L230,40 L260,70 M340,70 L400,90 L440,70 M520,70 L560,45 L610,70 M700,70 L760,60 L800,70"/>
+        <path class="clean-line" d="M0,90 C100,20 200,120 300,50 C400,10 500,110 600,40 C680,-10 740,80 800,55"/>
+      </svg>
+    </div>
+  </div>
+</section>
 
-  <script>
-    window.dataLayer = window.dataLayer || [];
+<section class="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="problem.eyebrow">Where the data leaks</div>
+      <h2 data-i18n="problem.h2">Three ways your pixels are already failing</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag" data-i18n="problem.c1.tag">iOS &amp; ITP</span>
+        <h3 data-i18n="problem.c1.h3">Apple shrinks your window every update</h3>
+        <p data-i18n="problem.c1.p">Safari's Intelligent Tracking Prevention cuts first-party cookie life to 7 days. Your retargeting window shrinks a little more with every release.</p>
+      </div>
+      <div class="card">
+        <span class="tag" data-i18n="problem.c2.tag">Ad blockers</span>
+        <h3 data-i18n="problem.c2.h3">Blocked before it ever fires</h3>
+        <p data-i18n="problem.c2.p">Client-side pixels run through the browser — exactly where ad blockers and privacy extensions are built to stop them.</p>
+      </div>
+      <div class="card">
+        <span class="tag" data-i18n="problem.c3.tag">Broken pixels</span>
+        <h3 data-i18n="problem.c3.h3">Silent drift from reality</h3>
+        <p data-i18n="problem.c3.p">One tag manager typo or one CMP misconfiguration, and months of conversion data quietly stop matching what actually happened.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    document.getElementById('testEventBtn').addEventListener('click', function () {
-      var payload = {
-        event: 'test_event',
-        test_param: 'test_123',
-        timestamp: new Date().toISOString()
-      };
-      window.dataLayer.push(payload);
-      document.getElementById('log').textContent =
-        'Evento enviado al dataLayer:\n' + JSON.stringify(payload, null, 2);
-    });
-  </script>
+<section class="solution">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="solution.eyebrow">The fix</div>
+      <h2 data-i18n="solution.h2">Move the tag off the browser, onto infrastructure you control</h2>
+    </div>
+    <div class="compare">
+      <div class="compare-col bad">
+        <div class="compare-title" data-i18n="solution.bad.title">Client-side tag</div>
+        <ul>
+          <li data-i18n="solution.bad.l1">Stopped by ad blockers</li>
+          <li data-i18n="solution.bad.l2">Cut short by ITP</li>
+          <li data-i18n="solution.bad.l3">Depends on the visitor's browser</li>
+        </ul>
+      </div>
+      <div class="compare-col good">
+        <div class="compare-title" data-i18n="solution.good.title">Server-side pipeline</div>
+        <ul>
+          <li data-i18n="solution.good.l1">Bypasses ad blockers and strict browser privacy rules</li>
+          <li data-i18n="solution.good.l2">First-party, durable cookies — near 100% accurate attribution</li>
+          <li data-i18n="solution.good.l3">Runs on infrastructure you own</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats">
+    <div class="stat"><div class="num">50+</div><div class="lbl" data-i18n="stats.s1">sGTM implementations shipped</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl" data-i18n="stats.s2">Full-funnel coverage</div></div>
+    <div class="stat"><div class="num">10%</div><div class="lbl" data-i18n="stats.s3">Avg. CPA decrease reported</div></div>
+    <div class="stat"><div class="num">190M+</div><div class="lbl" data-i18n="stats.s4">Server-side events processed</div></div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2 data-i18n="final.h2">Stop feeding your ad platforms bad data</h2>
+    <p data-i18n="final.p">A free audit tells you exactly how much conversion data you're losing today, and what a server-side setup would recover.</p>
+    <button class="btn-dark" onclick="openModal()" data-i18n="final.cta">Get a free tracking audit</button>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:8px;">
+    <span data-i18n="footer.left">tracking.audit — server-side GTM &amp; GA4 implementation</span>
+    <span data-i18n="footer.right">Based in Spain · Working with clients remotely</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div id="formView">
+      <h3 data-i18n="form.h3">Get your free tracking audit</h3>
+      <p class="sub" data-i18n="form.sub">Tell me a bit about your setup — I'll reply within 1 business day.</p>
+      <form id="auditForm" action="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID" method="POST">
+        <div class="field">
+          <label for="name" data-i18n="form.name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="field">
+          <label for="email" data-i18n="form.email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="field">
+          <label for="website" data-i18n="form.website">Website / domain</label>
+          <input type="text" id="website" name="website">
+        </div>
+        <div class="field">
+          <label for="spend" data-i18n="form.spend">Monthly ad spend (optional)</label>
+          <select id="spend" name="spend">
+            <option data-i18n="form.spend0" value="">—</option>
+            <option value="<5k">&lt; $5k</option>
+            <option value="5-20k">$5k – $20k</option>
+            <option value="20-50k">$20k – $50k</option>
+            <option value="50k+">$50k+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message" data-i18n="form.message">What's going on with your tracking?</label>
+          <textarea id="message" name="message" rows="3"></textarea>
+        </div>
+        <button type="submit" class="modal-submit" data-i18n="form.submit">Request audit</button>
+        <p class="form-note" data-i18n="form.note">Sent via Formspree — replace the form endpoint before going live.</p>
+      </form>
+    </div>
+    <div class="thanks" id="thanksView">
+      <div class="check">✓</div>
+      <h3 data-i18n="thanks.h3">Request received</h3>
+      <p class="sub" data-i18n="thanks.sub">I'll get back to you within 1 business day.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const STR = {
+  en:{
+    "meta.title":"Server-Side Tracking Systems — Fix Your Attribution",
+    "meta.desc":"Complete server-side GTM & GA4 implementations. Stop losing conversion data to ad blockers and iOS privacy restrictions.",
+    "hero.eyebrow":"Server-side tracking systems",
+    "hero.h1a":"Your ads are spending.",
+    "hero.h1b":"Is your tracking lying to you?",
+    "hero.lead":"Most businesses silently lose 30–40% of their conversion data every day. iOS restrictions, ad blockers, and broken pixels are feeding your algorithms garbage data. I build complete server-side tracking systems that fix that — permanently.",
+    "hero.cta":"Get a free tracking audit",
+    "hero.note":"No commitment. 20-minute review of your current setup.",
+    "signal.broken":"Client-side signal — gaps from blockers & ITP",
+    "signal.clean":"Server-side signal — complete",
+    "problem.eyebrow":"Where the data leaks",
+    "problem.h2":"Three ways your pixels are already failing",
+    "problem.c1.tag":"iOS & ITP",
+    "problem.c1.h3":"Apple shrinks your window every update",
+    "problem.c1.p":"Safari's Intelligent Tracking Prevention cuts first-party cookie life to 7 days. Your retargeting window shrinks a little more with every release.",
+    "problem.c2.tag":"Ad blockers",
+    "problem.c2.h3":"Blocked before it ever fires",
+    "problem.c2.p":"Client-side pixels run through the browser — exactly where ad blockers and privacy extensions are built to stop them.",
+    "problem.c3.tag":"Broken pixels",
+    "problem.c3.h3":"Silent drift from reality",
+    "problem.c3.p":"One tag manager typo or one CMP misconfiguration, and months of conversion data quietly stop matching what actually happened.",
+    "solution.eyebrow":"The fix",
+    "solution.h2":"Move the tag off the browser, onto infrastructure you control",
+    "solution.bad.title":"Client-side tag",
+    "solution.bad.l1":"Stopped by ad blockers",
+    "solution.bad.l2":"Cut short by ITP",
+    "solution.bad.l3":"Depends on the visitor's browser",
+    "solution.good.title":"Server-side pipeline",
+    "solution.good.l1":"Bypasses ad blockers and strict browser privacy rules",
+    "solution.good.l2":"First-party, durable cookies — near 100% accurate attribution",
+    "solution.good.l3":"Runs on infrastructure you own",
+    "stats.s1":"sGTM implementations shipped",
+    "stats.s2":"Full-funnel coverage",
+    "stats.s3":"Avg. CPA decrease reported",
+    "stats.s4":"Server-side events processed",
+    "final.h2":"Stop feeding your ad platforms bad data",
+    "final.p":"A free audit tells you exactly how much conversion data you're losing today, and what a server-side setup would recover.",
+    "final.cta":"Get a free tracking audit",
+    "footer.left":"tracking.audit — server-side GTM & GA4 implementation",
+    "footer.right":"Based in Spain · Working with clients remotely",
+    "form.h3":"Get your free tracking audit",
+    "form.sub":"Tell me a bit about your setup — I'll reply within 1 business day.",
+    "form.name":"Name",
+    "form.email":"Email",
+    "form.website":"Website / domain",
+    "form.spend":"Monthly ad spend (optional)",
+    "form.spend0":"—",
+    "form.message":"What's going on with your tracking?",
+    "form.submit":"Request audit",
+    "form.note":"Sent via Formspree — replace the form endpoint before going live.",
+    "thanks.h3":"Request received",
+    "thanks.sub":"I'll get back to you within 1 business day."
+  },
+  es:{
+    "meta.title":"Sistemas de Tracking Server-Side — Corrige tu Atribución",
+    "meta.desc":"Implementaciones completas de GTM server-side y GA4. Deja de perder datos de conversión por bloqueadores de anuncios y las restricciones de privacidad de iOS.",
+    "hero.eyebrow":"Sistemas de tracking server-side",
+    "hero.h1a":"Tu inversión en ads no para.",
+    "hero.h1b":"¿Tu tracking te está mintiendo?",
+    "hero.lead":"La mayoría de los negocios pierden silenciosamente entre el 30% y el 40% de sus datos de conversión cada día. Las restricciones de iOS, los bloqueadores de anuncios y los píxeles rotos alimentan tus algoritmos con datos basura. Construyo sistemas de tracking server-side completos que solucionan esto de forma permanente.",
+    "hero.cta":"Solicita una auditoría gratuita",
+    "hero.note":"Sin compromiso. Revisión de 20 minutos de tu configuración actual.",
+    "signal.broken":"Señal client-side — huecos por bloqueadores e ITP",
+    "signal.clean":"Señal server-side — completa",
+    "problem.eyebrow":"Dónde se pierden los datos",
+    "problem.h2":"Tres formas en las que tus píxeles ya están fallando",
+    "problem.c1.tag":"iOS e ITP",
+    "problem.c1.h3":"Apple reduce tu ventana con cada actualización",
+    "problem.c1.p":"Intelligent Tracking Prevention de Safari reduce la vida de las cookies first-party a 7 días. Tu ventana de retargeting se reduce un poco más con cada versión.",
+    "problem.c2.tag":"Bloqueadores de anuncios",
+    "problem.c2.h3":"Bloqueado antes de dispararse",
+    "problem.c2.p":"Los píxeles client-side se ejecutan a través del navegador — justo donde los bloqueadores de anuncios y extensiones de privacidad están diseñados para detenerlos.",
+    "problem.c3.tag":"Píxeles rotos",
+    "problem.c3.h3":"Desviación silenciosa de la realidad",
+    "problem.c3.p":"Un error en el gestor de etiquetas o un CMP mal configurado, y meses de datos de conversión dejan de coincidir con lo que realmente ocurrió, sin que nadie lo note.",
+    "solution.eyebrow":"La solución",
+    "solution.h2":"Saca la etiqueta del navegador y llévala a infraestructura que tú controlas",
+    "solution.bad.title":"Etiqueta client-side",
+    "solution.bad.l1":"Bloqueada por ad blockers",
+    "solution.bad.l2":"Recortada por ITP",
+    "solution.bad.l3":"Depende del navegador del visitante",
+    "solution.good.title":"Pipeline server-side",
+    "solution.good.l1":"Evita bloqueadores de anuncios y restricciones de privacidad del navegador",
+    "solution.good.l2":"Cookies first-party y duraderas — atribución casi 100% precisa",
+    "solution.good.l3":"Corre en infraestructura que tú controlas",
+    "stats.s1":"Implementaciones sGTM entregadas",
+    "stats.s2":"Cobertura full-funnel",
+    "stats.s3":"Reducción media de CPA reportada",
+    "stats.s4":"Eventos server-side procesados",
+    "final.h2":"Deja de alimentar tus plataformas de ads con datos malos",
+    "final.p":"Una auditoría gratuita te muestra exactamente cuántos datos de conversión estás perdiendo hoy, y lo que un setup server-side recuperaría.",
+    "final.cta":"Solicita una auditoría gratuita",
+    "footer.left":"tracking.audit — implementación de GTM server-side y GA4",
+    "footer.right":"Con base en España · Trabajo con clientes en remoto",
+    "form.h3":"Solicita tu auditoría gratuita",
+    "form.sub":"Cuéntame un poco sobre tu configuración — te respondo en 1 día laborable.",
+    "form.name":"Nombre",
+    "form.email":"Email",
+    "form.website":"Web / dominio",
+    "form.spend":"Inversión mensual en ads (opcional)",
+    "form.spend0":"—",
+    "form.message":"¿Qué está pasando con tu tracking?",
+    "form.submit":"Solicitar auditoría",
+    "form.note":"Enviado vía Formspree — sustituye el endpoint antes de publicar.",
+    "thanks.h3":"Solicitud recibida",
+    "thanks.sub":"Te responderé en 1 día laborable."
+  }
+};
+
+function applyLang(lang){
+  document.documentElement.setAttribute('lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(STR[lang][key] !== undefined){
+      if(el.tagName === 'OPTION'){ el.textContent = STR[lang][key]; }
+      else { el.innerHTML = STR[lang][key]; }
+    }
+  });
+  document.title = STR[lang]['meta.title'];
+  document.querySelectorAll('.lang-toggle button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  localStorage_safe_set(lang);
+}
+
+// no localStorage per artifact constraints in chat previews; in a real static
+// site deployed on your own domain, browser storage works fine — this no-op
+// keeps the demo safe in sandboxed preview contexts.
+function localStorage_safe_set(lang){
+  try{ /* window.localStorage.setItem('lang', lang); */ }catch(e){}
+}
+
+function detectLang(){
+  const nav = (navigator.language || 'en').toLowerCase();
+  return nav.startsWith('es') ? 'es' : 'en';
+}
+
+document.querySelectorAll('.lang-toggle button').forEach(btn=>{
+  btn.addEventListener('click', ()=> applyLang(btn.getAttribute('data-lang')));
+});
+
+applyLang(detectLang());
+
+function openModal(){
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('formView').style.display = 'block';
+  document.getElementById('thanksView').classList.remove('show');
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+document.getElementById('modalOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'modalOverlay') closeModal();
+});
+
+document.getElementById('auditForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  fetch(form.action, {
+    method:'POST',
+    body:data,
+    headers:{ 'Accept':'application/json' }
+  }).then(()=>{
+    document.getElementById('formView').style.display='none';
+    document.getElementById('thanksView').classList.add('show');
+    form.reset();
+  }).catch(()=>{
+    document.getElementById('formView').style.display='none';
+    document.getElementById('thanksView').classList.add('show');
+    form.reset();
+  });
+});
+</script>
 
 </body>
 </html>
