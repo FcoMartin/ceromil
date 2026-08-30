@@ -3,8 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="meta.title">ceromil.com - Analytics tracking systems & Data Insights</title>
+<title data-i18n="meta.title">mydomain.com - Analytics tracking systems & Data Insights</title>
 <meta name="description" data-i18n="meta.desc" content="Complete server-side GTM & GA4 implementations. Stop losing conversion data to ad blockers and iOS privacy restrictions.">
+
+<!-- Consent Mode v2 default — MUST fire before the GTM snippet below. All denied until the user chooses. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+</script>
+
+<!-- CookieConsent (vanilla-cookieconsent by Orest Bida, MIT licensed) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,7 +30,7 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TJT94T6S');</script>
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
 <!-- End Google Tag Manager -->
 <style>
   :root{
@@ -393,7 +410,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body>
 <!-- Google Tag Manager (noscript): replace GTM-XXXXXXX with your real container ID -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJT94T6S"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
@@ -501,7 +518,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer>
   <div class="wrap footer-inner" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:8px;">
     <span data-i18n="footer.left">tracking.audit — server-side GTM &amp; GA4 implementation</span>
-    <span data-i18n="footer.right">Based in Spain · Working with clients remotely</span>
+    <span>
+      <span data-i18n="footer.right">Based in Spain · Working with clients remotely</span>
+      &nbsp;·&nbsp;
+      <a href="#" onclick="CookieConsent.showPreferences(); return false;" data-i18n="footer.cookies" style="text-decoration:underline; cursor:pointer;">Manage cookies</a>
+    </span>
   </div>
 </footer>
 
@@ -511,7 +532,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="formView">
       <h3 data-i18n="form.h3">Get your free tracking audit</h3>
       <p class="sub" data-i18n="form.sub">Tell me a bit about your setup — I'll reply within 1 business day.</p>
-      <form id="auditForm" action=" https://formspree.io/f/mjyvkbyz" method="POST">
+      <form id="auditForm" action="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID" method="POST">
         <div class="field">
           <label for="name" data-i18n="form.name">Name</label>
           <input type="text" id="name" name="name" required>
@@ -554,7 +575,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 const STR = {
   en:{
-    "meta.title":"ceromil.com - Analytics tracking systems & Data Insights",
+    "meta.title":"mydomain.com - Analytics tracking systems & Data Insights",
     "meta.desc":"Complete server-side GTM & GA4 implementations. Stop losing conversion data to ad blockers and iOS privacy restrictions.",
     "hero.eyebrow":"Server-side tracking systems",
     "hero.h1a":"Transparent advertising:",
@@ -593,6 +614,7 @@ const STR = {
     "final.cta":"Get a free tracking audit",
     "footer.left":"tracking.audit — server-side GTM & GA4 implementation",
     "footer.right":"Based in Spain · Working with clients remotely",
+    "footer.cookies":"Manage cookies",
     "form.h3":"Get your free tracking audit",
     "form.sub":"Tell me a bit about your setup — I'll reply within 1 business day.",
     "form.name":"Name",
@@ -608,7 +630,7 @@ const STR = {
     "thanks.sub":"I'll get back to you within 1 business day."
   },
   es:{
-    "meta.title":"ceromil.com - Analytics tracking systems & Data Insights",
+    "meta.title":"mydomain.com - Analytics tracking systems & Data Insights",
     "meta.desc":"Implementaciones completas de GTM server-side y GA4. Deja de perder datos de conversión por bloqueadores de anuncios y las restricciones de privacidad de iOS.",
     "hero.eyebrow":"Sistemas de tracking server-side",
     "hero.h1a":"Publicidad transparente:",
@@ -647,6 +669,7 @@ const STR = {
     "final.cta":"Solicita una auditoría gratuita",
     "footer.left":"tracking.audit — implementación de GTM server-side y GA4",
     "footer.right":"Con base en España · Trabajo con clientes en remoto",
+    "footer.cookies":"Gestionar cookies",
     "form.h3":"Solicita tu auditoría gratuita",
     "form.sub":"Cuéntame un poco sobre tu configuración — te respondo en 1 día laborable.",
     "form.name":"Nombre",
@@ -657,7 +680,7 @@ const STR = {
     "form.message":"¿Qué está pasando con tu tracking?",
     "form.submit":"Solicitar auditoría",
     "form.error":"Algo ha fallado al enviar tu solicitud — inténtalo de nuevo o escríbeme directamente por email.",
-    "form.note":"Enviado vía Formspree",
+    "form.note":"Enviado vía Formspree — sustituye el endpoint antes de publicar.",
     "thanks.h3":"Solicitud recibida",
     "thanks.sub":"Te responderé en 1 día laborable."
   }
@@ -676,6 +699,7 @@ function applyLang(lang){
   document.querySelectorAll('.lang-toggle button').forEach(b=>{
     b.classList.toggle('active', b.getAttribute('data-lang') === lang);
   });
+  if(window.CookieConsent){ CookieConsent.setLanguage(lang); }
   localStorage_safe_set(lang);
 }
 
@@ -736,6 +760,113 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
   }).catch(()=>{
     document.getElementById('formError').classList.add('show');
   });
+});
+</script>
+
+<!-- CookieConsent library + config -->
+<script type="module">
+import * as CookieConsent from 'https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.esm.js';
+window.CookieConsent = CookieConsent;
+
+const CAT_NECESSARY = "necessary";
+const CAT_ANALYTICS = "analytics";
+const CAT_ADVERTISEMENT = "advertisement";
+
+function updateGtagConsent() {
+  gtag('consent', 'update', {
+    'analytics_storage': CookieConsent.acceptedCategory(CAT_ANALYTICS) ? 'granted' : 'denied',
+    'ad_storage': CookieConsent.acceptedCategory(CAT_ADVERTISEMENT) ? 'granted' : 'denied',
+    'ad_user_data': CookieConsent.acceptedCategory(CAT_ADVERTISEMENT) ? 'granted' : 'denied',
+    'ad_personalization': CookieConsent.acceptedCategory(CAT_ADVERTISEMENT) ? 'granted' : 'denied',
+  });
+}
+
+CookieConsent.run({
+  guiOptions: {
+    consentModal: { layout: 'box', position: 'bottom right', equalWeightButtons: true },
+    preferencesModal: { layout: 'box' }
+  },
+  onFirstConsent: updateGtagConsent,
+  onConsent: updateGtagConsent,
+  onChange: updateGtagConsent,
+  categories: {
+    [CAT_NECESSARY]: { enabled: true, readOnly: true },
+    [CAT_ANALYTICS]: {
+      autoClear: { cookies: [{ name: /^_ga/ }, { name: 'FPID' }] }
+    },
+    [CAT_ADVERTISEMENT]: {}
+  },
+  language: {
+    default: detectLang(),
+    translations: {
+      en: {
+        consentModal: {
+          title: 'This site uses cookies',
+          description: 'This site uses essential cookies for it to function, and — with your consent — analytics and advertising cookies to measure how visitors use it.',
+          acceptAllBtn: 'Accept all',
+          acceptNecessaryBtn: 'Reject all',
+          showPreferencesBtn: 'Manage preferences'
+        },
+        preferencesModal: {
+          title: 'Cookie preferences',
+          acceptAllBtn: 'Accept all',
+          acceptNecessaryBtn: 'Reject all',
+          savePreferencesBtn: 'Save preferences',
+          closeIconLabel: 'Close',
+          sections: [
+            {
+              title: 'Necessary',
+              description: 'Required for the site to function properly. Cannot be disabled.',
+              linkedCategory: CAT_NECESSARY
+            },
+            {
+              title: 'Analytics',
+              description: 'Server-side GA4 measurement — helps me understand how visitors use this site.',
+              linkedCategory: CAT_ANALYTICS
+            },
+            {
+              title: 'Advertising',
+              description: 'Used for ad conversion tracking and remarketing, if you ever arrive here via a paid campaign.',
+              linkedCategory: CAT_ADVERTISEMENT
+            }
+          ]
+        }
+      },
+      es: {
+        consentModal: {
+          title: 'Este sitio usa cookies',
+          description: 'Este sitio usa cookies necesarias para funcionar y, con tu consentimiento, cookies de analítica y publicidad para medir cómo se usa.',
+          acceptAllBtn: 'Aceptar todo',
+          acceptNecessaryBtn: 'Rechazar todo',
+          showPreferencesBtn: 'Gestionar preferencias'
+        },
+        preferencesModal: {
+          title: 'Preferencias de cookies',
+          acceptAllBtn: 'Aceptar todo',
+          acceptNecessaryBtn: 'Rechazar todo',
+          savePreferencesBtn: 'Guardar preferencias',
+          closeIconLabel: 'Cerrar',
+          sections: [
+            {
+              title: 'Necesarias',
+              description: 'Imprescindibles para el funcionamiento del sitio. No se pueden desactivar.',
+              linkedCategory: CAT_NECESSARY
+            },
+            {
+              title: 'Analítica',
+              description: 'Medición GA4 server-side — me ayuda a entender cómo se usa este sitio.',
+              linkedCategory: CAT_ANALYTICS
+            },
+            {
+              title: 'Publicidad',
+              description: 'Se usa para seguimiento de conversiones y remarketing, si llegas aquí desde una campaña de pago.',
+              linkedCategory: CAT_ADVERTISEMENT
+            }
+          ]
+        }
+      }
+    }
+  }
 });
 </script>
 
