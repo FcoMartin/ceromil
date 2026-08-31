@@ -36,4 +36,4 @@ No es un proyecto de producción. Es un entorno controlado para validar concepto
 
 ## Estado actual
 
-En construcción. Próximo paso: montar la página de pruebas en hosting con dominio propio y repetir el envío del evento de test contra el path `/g/collect` para confirmar que aparece en el Preview del contenedor servidor.
+Plenamente operativo. sGTM + CMP + Banner cookies en inglés y español.
