@@ -1,0 +1,1 @@
+Tagging server sGTM  is set up and is ready to start receiving data.
